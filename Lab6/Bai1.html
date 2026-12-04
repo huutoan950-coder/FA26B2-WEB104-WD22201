@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lab 6 - Bài 1</title>
+  </head>
+  <body>
+    <button id="btnOpen">Xem thông tin sinh viên</button>
+
+    <script>
+      document.getElementById("btnOpen").onclick = function () {
+        var width = 600;
+        var height = 400;
+
+        var left = (screen.width - width) / 2;
+        var top = (screen.height - height) / 2;
+
+        var win = window.open(
+          "",
+          "StudentInfo",
+          "width=600,height=400,left=" + left + ",top=" + top,
+        );
+
+        if (!win) {
+          alert("Trình duyệt đã chặn cửa sổ Popup!");
+          return;
+        }
+
+        win.document.title = "Thông tin sinh viên";
+        win.document.body.style.fontFamily = "Arial";
+        win.document.body.style.padding = "24px";
+        win.document.body.style.background = "#f8fafc";
+
+        win.document.body.innerHTML =
+          "<div style='background:white;border:1px solid #ccc;border-radius:10px;padding:20px;'>" +
+          "<h2 style='color:blue;margin-top:0;'>Thông tin sinh viên</h2>" +
+          "<p style='font-size:16px;'><b>MSSV:</b> PH58533</p>" +
+          "<p style='font-size:16px;'><b>Họ tên:</b> Nguyễn Hữu Toàn</p>" +
+          "<p style='font-size:16px;'><b>Ngành học:</b> Lập trình website</p>" +
+          "<p style='font-size:16px;'><b>Lớp:</b> WD22201</p>" +
+          "</div>";
+      };
+    </script>
+  </body>
+</html>

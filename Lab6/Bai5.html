@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 6 - Bài 5</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 24px;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .course-grid {
+        max-width: 960px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      .course-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .course-card h3 {
+        margin: 0 0 8px;
+        color: #0f172a;
+      }
+      .course-card p {
+        margin: 4px 0;
+        color: #475569;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Danh sách môn học (Render từ mảng JSON)</h2>
+    <div class="course-grid" id="courseGrid"></div>
+
+    <script>
+      const coursesJson = `[
+        {"id": 1, "name": "Lập trình cơ sở với JavaScript", "code": "WEB104", "credits": 3},
+        {"id": 2, "name": "Thiết kế giao diện Web", "code": "WEB101", "credits": 3},
+        {"id": 3, "name": "Cơ sở dữ liệu", "code": "COM201", "credits": 3}
+      ]`;
+
+      const courses = JSON.parse(coursesJson);
+      const grid = document.getElementById("courseGrid");
+
+      courses.forEach((course) => {
+        const card = document.createElement("div");
+        card.className = "course-card";
+        card.innerHTML = `
+          <h3>${course.name}</h3>
+          <p><strong>Mã môn:</strong> ${course.code}</p>
+          <p><strong>Số tín chỉ:</strong> ${course.credits}</p>
+        `;
+        grid.appendChild(card);
+      });
+    </script>
+  </body>
+</html>
