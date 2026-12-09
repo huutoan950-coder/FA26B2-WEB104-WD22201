@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 7 - Bài 5</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 24px;
+      }
+      .top-bar {
+        max-width: 900px;
+        margin: 0 auto 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        padding: 14px 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+      .grid {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .card {
+        background: #fff;
+        padding: 16px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .card.active-card {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+      }
+      .price {
+        color: #dc2626;
+        font-weight: bold;
+        margin: 8px 0 12px;
+      }
+      .buy-btn {
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      #toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        background: #111827;
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 8px;
+        opacity: 0;
+        transform: translateY(10px);
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease;
+        pointer-events: none;
+      }
+      #toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <strong>Cửa hàng phụ kiện</strong>
+      <div>Giỏ hàng: <span id="cartCount">0</span> sản phẩm</div>
+    </div>
+
+    <div class="grid" id="itemGrid"></div>
+    <div id="toast"></div>
+
+    <script>
+      var items = [
+        { name: "Tai nghe không dây", price: 450000 },
+        { name: "Chuột gaming", price: 320000 },
+        { name: "Bàn phím cơ", price: 790000 },
+      ];
+
+      var count = 0;
+      var toastTimer = null;
+
+      function showToast(message) {
+        var toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2000);
+      }
+
+      var grid = document.getElementById("itemGrid");
+
+      items.forEach(function (item) {
+        var card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML =
+          "<h3>" +
+          item.name +
+          "</h3>" +
+          '<div class="price">' +
+          item.price.toLocaleString("vi-VN") +
+          "đ</div>" +
+          '<button type="button" class="buy-btn">Thêm vào giỏ</button>';
+
+        card.onmouseenter = function () {
+          card.classList.add("active-card");
+        };
+        card.onmouseleave = function () {
+          card.classList.remove("active-card");
+        };
+
+        card.querySelector(".buy-btn").onclick = function () {
+          count++;
+          document.getElementById("cartCount").textContent = count;
+          showToast("Đã thêm: " + item.name);
+        };
+
+        grid.appendChild(card);
+      });
+    </script>
+  </body>
+</html>

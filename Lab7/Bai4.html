@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 7 - Bài 4</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f3f4f6;
+        margin: 0;
+        padding: 24px;
+      }
+      h2,
+      h3 {
+        text-align: center;
+      }
+      .product-list {
+        max-width: 960px;
+        margin: 0 auto 32px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .product {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+      .product img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+        background: #e5e7eb;
+      }
+      .product h3 {
+        margin: 12px 0 6px;
+        font-size: 18px;
+      }
+      .price {
+        color: #dc2626;
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+      .add-btn {
+        background: #16a34a;
+        color: #fff;
+        border: none;
+        padding: 9px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .cart-box {
+        max-width: 960px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #e5e7eb;
+        padding: 10px;
+        text-align: center;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      .qty-btn {
+        padding: 4px 9px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .minus {
+        background: #ef4444;
+      }
+      .plus {
+        background: #22c55e;
+      }
+      .del-btn {
+        background: #6b7280;
+        color: #fff;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .cart-footer {
+        margin-top: 16px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 16px;
+      }
+      .total {
+        font-size: 18px;
+        font-weight: bold;
+      }
+      .checkout-btn {
+        background: #f59e0b;
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      @media (max-width: 700px) {
+        .product-list {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Danh sách sản phẩm</h2>
+    <div class="product-list" id="productList"></div>
+
+    <div class="cart-box">
+      <h3>Giỏ hàng của bạn</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Sản phẩm</th>
+            <th>Đơn giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+      <div class="cart-footer">
+        <div class="total">Tổng tiền: <span id="totalMoney">0đ</span></div>
+        <button type="button" class="checkout-btn" id="checkoutBtn">
+          Thanh toán
+        </button>
+      </div>
+    </div>
+
+    <script>
+      var products = [
+        { name: "Cà phê Arabica", price: 120000, imgUrl: "img/Arabica.jpg" },
+        { name: "Cà phê Robusta", price: 90000, imgUrl: "img/Robusta.jpg" },
+        { name: "Cà phê xanh", price: 180000, imgUrl: "img/Green.jpg" },
+      ];
+
+      var cart = [];
+
+      function formatMoney(n) {
+        return n.toLocaleString("vi-VN") + "đ";
+      }
+
+      function addToCart(product) {
+        var found = cart.find(function (item) {
+          return item.name === product.name;
+        });
+
+        if (found) {
+          found.qty += 1;
+        } else {
+          cart.push({
+            name: product.name,
+            price: product.price,
+            qty: 1,
+          });
+        }
+        renderCart();
+      }
+
+      function updateQty(index, change) {
+        cart[index].qty += change;
+        if (cart[index].qty <= 0) {
+          cart.splice(index, 1);
+        }
+        renderCart();
+      }
+
+      function removeCartItem(index) {
+        cart.splice(index, 1);
+        renderCart();
+      }
+
+      function renderProducts() {
+        var productListEl = document.getElementById("productList");
+        productListEl.innerHTML = "";
+
+        products.forEach(function (product) {
+          var div = document.createElement("div");
+          div.className = "product";
+          div.innerHTML =
+            '<img src="' +
+            product.imgUrl +
+            '" alt="' +
+            product.name +
+            '" />' +
+            "<h3>" +
+            product.name +
+            "</h3>" +
+            '<div class="price">' +
+            formatMoney(product.price) +
+            "</div>" +
+            '<button type="button" class="add-btn">Thêm giỏ hàng</button>';
+
+          div.querySelector(".add-btn").onclick = function () {
+            addToCart(product);
+          };
+
+          productListEl.appendChild(div);
+        });
+      }
+
+      function renderCart() {
+        var cartBodyEl = document.getElementById("cartBody");
+        var totalMoneyEl = document.getElementById("totalMoney");
+        cartBodyEl.innerHTML = "";
+
+        if (cart.length === 0) {
+          cartBodyEl.innerHTML =
+            '<tr><td colspan="5">Giỏ hàng đang trống</td></tr>';
+          totalMoneyEl.textContent = "0đ";
+          return;
+        }
+
+        var sum = 0;
+
+        cart.forEach(function (item, index) {
+          var lineTotal = item.price * item.qty;
+          sum += lineTotal;
+
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td>" +
+            item.name +
+            "</td>" +
+            "<td>" +
+            formatMoney(item.price) +
+            "</td>" +
+            "<td>" +
+            '<button type="button" class="qty-btn minus">-</button>' +
+            '<span style="margin: 0 8px;">' +
+            item.qty +
+            "</span>" +
+            '<button type="button" class="qty-btn plus">+</button>' +
+            "</td>" +
+            "<td>" +
+            formatMoney(lineTotal) +
+            "</td>" +
+            '<td><button type="button" class="del-btn">Xoá</button></td>';
+
+          tr.querySelector(".minus").onclick = function () {
+            updateQty(index, -1);
+          };
+          tr.querySelector(".plus").onclick = function () {
+            updateQty(index, 1);
+          };
+          tr.querySelector(".del-btn").onclick = function () {
+            removeCartItem(index);
+          };
+
+          cartBodyEl.appendChild(tr);
+        });
+
+        totalMoneyEl.textContent = formatMoney(sum);
+      }
+
+      document.getElementById("checkoutBtn").onclick = function () {
+        if (cart.length === 0) {
+          alert("Giỏ hàng đang trống!");
+          return;
+        }
+        alert(
+          "Thanh toán thành công! Tổng tiền: " +
+            document.getElementById("totalMoney").textContent,
+        );
+        cart = [];
+        renderCart();
+      };
+
+      renderProducts();
+      renderCart();
+    </script>
+  </body>
+</html>

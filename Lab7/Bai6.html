@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 7 - Bài 6</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 24px;
+        color: #0f172a;
+      }
+      .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      }
+      h2 {
+        margin-top: 0;
+      }
+      .ux-item {
+        border-left: 4px solid #2563eb;
+        padding: 10px 14px;
+        background: #eff6ff;
+        border-radius: 6px;
+        margin-bottom: 12px;
+      }
+      .ux-item strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Đề xuất cải thiện UX cho luồng bán hàng</h2>
+    <div class="wrap" id="uxList"></div>
+
+    <script>
+      var uxSuggestions = [
+        {
+          title: "1. Phản hồi tức thì khi thêm vào giỏ hàng",
+          detail:
+            "Cập nhật số lượng trên icon giỏ hàng và hiện thông báo nhỏ ngay lập tức để người mua biết thao tác đã thành công mà không bị giật trang.",
+        },
+        {
+          title: "2. Chống thao tác nhầm khi giảm số lượng về 0",
+          detail:
+            "Khi số lượng bằng 1 và người dùng bấm nút giảm, hiển thị xác nhận xoá hoặc nút xoá riêng rõ ràng để tránh mất sản phẩm ngoài ý muốn.",
+        },
+        {
+          title: "3. Hiển thị rõ tổng tiền và trạng thái giỏ trống",
+          detail:
+            "Luôn cập nhật thành tiền từng dòng và tổng đơn theo thời gian thực; khi giỏ trống thì ẩn/vô hiệu hoá nút thanh toán kèm hướng dẫn quay lại chọn hàng.",
+        },
+        {
+          title: "4. Tối ưu thao tác trên màn hình nhỏ",
+          detail:
+            "Giữ nút bấm đủ lớn, khoảng cách thoáng và tự chuyển grid sản phẩm về 1 cột trên điện thoại để người dùng chạm chính xác.",
+        },
+      ];
+
+      var container = document.getElementById("uxList");
+
+      uxSuggestions.forEach(function (item) {
+        var box = document.createElement("div");
+        box.className = "ux-item";
+        box.innerHTML =
+          "<strong>" + item.title + "</strong><span>" + item.detail + "</span>";
+        container.appendChild(box);
+      });
+    </script>
+  </body>
+</html>
