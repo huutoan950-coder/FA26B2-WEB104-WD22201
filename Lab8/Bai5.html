@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 8 - Bài 5</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 24px;
+        color: #0f172a;
+      }
+      .container {
+        max-width: 820px;
+        margin: 0 auto;
+      }
+      h2 {
+        margin-top: 0;
+      }
+      .feature-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      }
+      .feature-card h3 {
+        margin: 0 0 6px;
+        color: #1d4ed8;
+        font-size: 18px;
+      }
+      .feature-card p {
+        margin: 0;
+        color: #334155;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>3 chức năng gợi ý thêm cho website bán hàng</h2>
+      <div id="featureList"></div>
+    </div>
+
+    <script>
+      const suggestedFeatures = [
+        {
+          title: "1. Tìm kiếm nhanh và lọc sản phẩm theo mức giá",
+          desc: "Cho phép người dùng gõ từ khoá tên sản phẩm hoặc chọn khoảng giá để lọc danh sách ngay trên trang mà không cần tải lại.",
+        },
+        {
+          title: "2. Lưu danh sách sản phẩm yêu thích (Wishlist)",
+          desc: "Cho phép đánh dấu sản phẩm quan tâm và lưu bằng localStorage để người mua dễ xem lại ở lần truy cập sau.",
+        },
+        {
+          title: "3. Xem nhanh chi tiết sản phẩm & ước tính phí giao hàng",
+          desc: "Mở hộp thoại xem nhanh thông tin sản phẩm, chọn số lượng và tính tạm tính đơn hàng trước khi chuyển sang thanh toán.",
+        },
+      ];
+
+      const listEl = document.getElementById("featureList");
+
+      suggestedFeatures.forEach((feat) => {
+        const card = document.createElement("div");
+        card.className = "feature-card";
+        card.innerHTML = `
+          <h3>${feat.title}</h3>
+          <p>${feat.desc}</p>
+        `;
+        listEl.appendChild(card);
+      });
+    </script>
+  </body>
+</html>
